@@ -1,0 +1,50 @@
+/* Smoke River shell: one full-bleed canvas, no network fonts, no assets. */
+:root {
+  --ink: #f4ead2;
+  --panel: #17251f;
+  --amber: #ffb340;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0d1713;
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  overflow: hidden;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #274237 0%, #101d17 55%, #08110d 100%);
+}
+#sky {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  background: #20362c;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+  cursor: crosshair;
+}
+#boot {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .8);
+  transition: opacity .45s ease;
+}
+#boot h1 {
+  margin: 0;
+  font-size: clamp(34px, 6vw, 72px);
+  letter-spacing: .14em;
+  color: var(--amber);
+}
+#boot p { margin: 6px 0 0; font-size: clamp(13px, 1.6vw, 19px); }
+#boot .keys { opacity: .85; }
+body.flying #boot { opacity: 0; }
